@@ -1,3 +1,6 @@
+# Bun binary from the official image (same pattern as frontend/Dockerfile). The curl|bash
+# installer often leaves no bun on PATH in minimal CI/Docker layers.
+FROM oven/bun:1 AS bun
 FROM mcr.microsoft.com/playwright:v1.58.2-noble
 
 WORKDIR /app
@@ -5,17 +8,18 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y unzip \
     && rm -rf /var/lib/apt/lists/*
 
-RUN curl -fsSL https://bun.sh/install | bash
-ENV PATH="/root/.bun/bin:$PATH"
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 
 COPY package.json bun.lock /app/
 
 COPY frontend/package.json /app/frontend/
 
-WORKDIR /app/frontend
-
-RUN bun install
+RUN bun install --network-concurrency=4 \
+    || (sleep 20 && bun install --network-concurrency=4) \
+    || (sleep 40 && bun install --network-concurrency=4)
 
 COPY ./frontend /app/frontend
+
+WORKDIR /app/frontend
 
 ARG VITE_API_URL

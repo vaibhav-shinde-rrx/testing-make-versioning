@@ -10,7 +10,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
-      - "80:80"
+      - "8081:80"
       - "8090:8080"
     # Duplicate the command from compose.yml to add --api.insecure=true
     command:
@@ -55,7 +55,12 @@ services:
     ports:
       - "8080:8080"
 
+  # .env uses short names (backend/frontend); avoid Compose trying to pull them from Docker Hub.
+  prestart:
+    pull_policy: build
+
   backend:
+    pull_policy: build
     restart: "no"
     ports:
       - "8000:8000"
@@ -94,6 +99,7 @@ services:
       - "1025:1025"
 
   frontend:
+    pull_policy: build
     restart: "no"
     ports:
       - "5173:80"
@@ -111,6 +117,10 @@ services:
       args:
         - VITE_API_URL=http://backend:8000
         - NODE_ENV=production
+    # Base image CMD is /bin/bash, which exits immediately under `compose up -d` (no TTY).
+    # Keep the service running for `docker compose exec playwright bunx playwright test ...`
+    # (CI uses `docker compose run` and overrides the command).
+    command: ["sleep", "infinity"]
     ipc: host
     depends_on:
       - backend

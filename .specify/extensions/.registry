@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "rrx": {
+      "version": "0.1.0",
+      "source": "local",
+      "manifest_hash": "sha256:7b6d4836b0ff7ff6e50e2d78a072c8f019764c20042fc7205f4e8913cccbe024",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "cursor-agent": [
+          "speckit.rrx.spec",
+          "speckit.rrx.automate",
+          "speckit.rrx.prove"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-04-09T03:42:10.180917+00:00"
+    }
+  }
+}

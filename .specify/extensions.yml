@@ -1,0 +1,21 @@
+installed: []
+settings:
+  auto_execute_hooks: true
+hooks:
+  after_specify:
+  - extension: rrx
+    command: speckit.rrx.spec
+    enabled: true
+    optional: true
+    prompt: Run RRX test planning (/speckit.rrx.spec) to lock ACâ†’TC intent before
+      plan?
+    description: Produces rrx/test-cases.md and traceability artifacts after specification
+    condition: null
+  after_implement:
+  - extension: rrx
+    command: speckit.rrx.automate
+    enabled: true
+    optional: true
+    prompt: Generate or merge automated tests from the RRX bundle (/speckit.rrx.automate)?
+    description: Creates or updates test files from rrx/test-cases.md after implementation
+    condition: null

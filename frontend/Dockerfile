@@ -7,13 +7,16 @@ COPY package.json bun.lock /app/
 
 COPY frontend/package.json /app/frontend/
 
-WORKDIR /app/frontend
-
-RUN bun install
+# Install from workspace root (matches bun.lock). High default concurrency + slow links
+# yields corrupt tarballs and IntegrityCheckFailed; see oven-sh/bun#17793 / #18864.
+RUN bun install --network-concurrency=4 \
+    || (sleep 20 && bun install --network-concurrency=4) \
+    || (sleep 40 && bun install --network-concurrency=4)
 
 COPY ./frontend /app/frontend
 ARG VITE_API_URL
 
+WORKDIR /app/frontend
 RUN bun run build
 
 

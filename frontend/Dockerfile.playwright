@@ -1,7 +1,7 @@
 # Bun binary from the official image (same pattern as frontend/Dockerfile). The curl|bash
 # installer often leaves no bun on PATH in minimal CI/Docker layers.
 FROM oven/bun:1 AS bun
-FROM mcr.microsoft.com/playwright:v1.58.2-noble
+FROM mcr.microsoft.com/playwright:v1.60.0-noble
 
 WORKDIR /app
 
